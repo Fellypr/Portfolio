@@ -1,7 +1,10 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { Poppins } from "next/font/google";
+import type { IconType } from "react-icons";
+import { FaEnvelope, FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { useDashboardAboutMe } from "@/features/dashboard/hooks/use-dashboard-about-me";
 
 const poppins = Poppins({
@@ -9,10 +12,14 @@ const poppins = Poppins({
   weight: ["400", "500", "600", "700"],
 });
 
-const socialLinks = [
-  { label: "GitHub", href: "https://github.com/", icon: "GH" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "in" },
-  { label: "Email", href: "mailto:contato@example.com", icon: "@" },
+const socialLinks: Array<{
+  label: string;
+  href: string;
+  icon: IconType;
+}> = [
+  { label: "GitHub", href: "https://github.com/", icon: FaGithub },
+  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: FaLinkedinIn },
+  { label: "Email", href: "mailto:contato@example.com", icon: FaEnvelope },
 ];
 
 const defaultDescriptionParagraphs = [
@@ -55,24 +62,33 @@ export function AboutSection() {
           </h2>
 
           <div className="flex items-center gap-2.5 pt-[15px]">
-            {socialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                aria-label={social.label}
-                className="flex size-[68px] items-center justify-center rounded-[27px] border border-[rgba(46,79,115,0.9)] bg-[rgba(3,9,17,0.72)] text-[12px] leading-none font-bold text-[#00ff96] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00ff96]"
-              >
-                {social.icon}
-              </a>
-            ))}
+            {socialLinks.map((social) => {
+              const Icon = social.icon;
+              return (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  aria-label={social.label}
+                  className="flex size-[68px] items-center justify-center rounded-[27px] border border-[rgba(46,79,115,0.9)] bg-[rgba(3,9,17,0.72)] text-[#00ff96] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00ff96]"
+                >
+                  <Icon className="size-6" aria-hidden="true" />
+                </a>
+              );
+            })}
           </div>
         </div>
 
         <div className="order-1 flex justify-center lg:order-2">
-          <div className="relative flex h-[320px] w-[130px] rotate-[-0.68deg] items-center justify-center bg-[rgba(65,60,60,0.35)] sm:h-[401px] sm:w-[300px]">
-            <p className="max-w-[206px] rotate-[0.68deg] text-center text-[30px] leading-[1.05] font-normal text-black sm:text-[36px]">
-              espaço para Imgem
-            </p>
+          <div className="relative aspect-square w-[260px] overflow-hidden rounded-2xl border border-[#21406b] bg-[#07111f] shadow-[0_12px_40px_rgba(0,0,0,0.55),0_0_24px_rgba(0,255,150,0.08)] sm:w-[299px]">
+            <Image
+              src="/imagems/About/fotoPerfil.png"
+              alt="Foto de perfil"
+              fill
+              sizes="(max-width: 640px) 260px, 299px"
+              unoptimized
+              priority
+              className="object-cover object-top"
+            />
           </div>
         </div>
 
