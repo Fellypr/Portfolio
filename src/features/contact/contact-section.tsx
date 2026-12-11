@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import { Poppins, Roboto_Mono } from "next/font/google";
+import type { IconType } from "react-icons";
+import { FaEnvelope, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
 import { useDashboardContacts } from "@/features/dashboard/hooks/use-dashboard-contacts";
 
 const poppins = Poppins({
@@ -32,7 +34,7 @@ export function ContactSection() {
     const list: Array<{
       title: string;
       description: string;
-      icon: string;
+      icon: IconType;
       iconClass: string;
       buttonClass: string;
       action: string;
@@ -44,7 +46,7 @@ export function ContactSection() {
       list.push({
         title: "Email",
         description: "Envie um email para conversarmos sobre seu projeto.",
-        icon: "@",
+        icon: FaEnvelope,
         iconClass: "border-[#294f61] bg-[rgba(5,18,26,0.78)] text-[#5ce070]",
         buttonClass:
           "border-[#294f6b] text-[#5ce070] hover:bg-[rgba(92,224,112,0.08)]",
@@ -58,7 +60,7 @@ export function ContactSection() {
       list.push({
         title: "LinkedIn",
         description: "Conecte-se comigo e acompanhe minha jornada profissional.",
-        icon: "in",
+        icon: FaLinkedinIn,
         iconClass: "border-[#295c99] bg-[rgba(5,18,36,0.78)] text-[#4da3ff]",
         buttonClass:
           "border-[#265999] text-[#4da3ff] hover:bg-[rgba(77,163,255,0.08)]",
@@ -74,7 +76,7 @@ export function ContactSection() {
       list.push({
         title: "WhatsApp",
         description: "Mande uma mensagem direta para conversarmos em tempo real.",
-        icon: "W",
+        icon: FaWhatsapp,
         iconClass: "border-[#25d366]/40 bg-[rgba(5,26,16,0.78)] text-[#25d366]",
         buttonClass:
           "border-[#25d366]/60 text-[#25d366] hover:bg-[rgba(37,211,102,0.08)]",
@@ -191,6 +193,7 @@ export function ContactSection() {
             !error &&
             channels.map((channel) => {
               const isEmail = channel.type === "email";
+              const Icon = channel.icon;
 
               return (
                 <div
@@ -199,9 +202,9 @@ export function ContactSection() {
                   data-name={`Contact Card / ${channel.title}`}
                 >
                   <div
-                    className={`flex size-[72px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] border text-[26px] leading-none font-semibold ${channel.iconClass}`}
+                    className={`flex size-[72px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] border ${channel.iconClass}`}
                   >
-                    {channel.icon}
+                    <Icon className="size-8" aria-hidden="true" />
                   </div>
 
                   <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5 overflow-hidden">
