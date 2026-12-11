@@ -185,18 +185,49 @@ export function Header() {
     >
       <Link
         href="/"
-        className={`flex shrink-0 items-center gap-2 font-bold leading-none transition-all duration-500 ease-out ${hasScrolled
+        className={`group flex shrink-0 items-center gap-2.5 leading-none transition-all duration-500 ease-out ${hasScrolled
           ? "pointer-events-none -translate-x-4 scale-95 opacity-0"
           : "translate-x-0 scale-100 opacity-100"
           }`}
-        aria-label="DevPro home"
+        aria-label="Fellype Kenned — Início"
         data-node-id="3:4"
         data-name="Logo"
       >
-        <span className="text-xl text-[#2ed959]" aria-hidden="true">
-          {"</>"}
+        <span
+          className="flex size-9 items-center justify-center rounded-[10px] border border-[#21406b] bg-[rgba(7,17,31,0.88)] shadow-[0_0_16px_rgba(46,217,89,0.12)] transition-colors duration-200 group-hover:border-[#2ed959]/70"
+          aria-hidden="true"
+        >
+          <svg
+            viewBox="0 0 36 36"
+            fill="none"
+            className="size-8"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M9 26V10H16.5M9 18H15"
+              stroke="#F4F7FF"
+              strokeWidth="2.3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M20 10V26"
+              stroke="#F4F7FF"
+              strokeWidth="2.3"
+              strokeLinecap="round"
+            />
+            <path
+              d="M27 10L20.5 18L27 26"
+              stroke="#2ED959"
+              strokeWidth="2.3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </span>
-        <span className="text-[19px] text-white">DevPro</span>
+        <span className="text-[19px] font-bold tracking-[-0.02em] text-white">
+          Fellype
+        </span>
       </Link>
 
       <nav
